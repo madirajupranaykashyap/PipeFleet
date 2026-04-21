@@ -1,0 +1,12 @@
+{
+  "name": "pipefleet-electron",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "cross-env DEV_MODE=1 electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

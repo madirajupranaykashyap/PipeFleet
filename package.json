@@ -1,18 +1,65 @@
 {
   "name": "pipefleet",
   "version": "1.0.0",
+  "main": "app/electron/main.js",
   "description": "**PipeFleet** is a high-performance container management platform built to orchestrate and scale Azure DevOps pipeline agents on demand. It treats pipeline agents as a dynamic fleet—provisioning, managing, and retiring containerized workers based on real-time workload requirements.",
   "workspaces": [
-    "app/frontend"
+    "app/frontend",
+    "app/electron"
   ],
   "scripts": {
+    "start": "concurrently -k -n Angular,Electron -c cyan,yellow \"npm run frontend:start\" \"npm run electron:start\"",
     "frontend:start": "npm run start --workspace=app/frontend",
     "frontend:build": "npm run build --workspace=app/frontend",
+    "electron:start": "wait-on http://localhost:4200 && cross-env DEV_MODE=1 electron app/electron/main.js",
+    "electron:pack": "npm run frontend:build && electron-builder --dir",
+    "electron:dist": "npm run frontend:build && electron-builder",
+    "electron:dist:mac": "npm run frontend:build && electron-builder --mac",
+    "electron:dist:win": "npm run frontend:build && electron-builder --win",
+    "electron:dist:linux": "npm run frontend:build && electron-builder --linux",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.pipefleet.desktop",
+    "productName": "PipeFleet",
+    "asar": true,
+    "files": [
+      "app/electron/**/*",
+      "app/frontend/dist/frontend/browser/**/*",
+      "package.json",
+      "!app/electron/node_modules{,/**/*}"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "category": "Development",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/madirajupranaykashyap/PipeFleet.git"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "electron": "^41.2.1",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^7.2.0"
   },
   "keywords": [],
   "author": "Madiraju Pranay Kashyap",

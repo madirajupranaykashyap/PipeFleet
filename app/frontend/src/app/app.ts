@@ -12,5 +12,5 @@ import { NavigationComponent } from '../components/navigation/navigation.compone
   styleUrl: './app.less',
 })
 export class App {
-  protected readonly title = signal('frontend');
+  protected readonly title = signal('PipeFleet');
 }
