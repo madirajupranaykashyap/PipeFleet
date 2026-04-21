@@ -1,0 +1,36 @@
+.navigation {
+    width: 80px;
+    height: calc(100vh - 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    position: fixed;
+    top: 1.5rem;
+    left: max(1rem, calc((100vw - 1280px) / 2 + 1rem));
+    align-items: center;
+
+    ul.sidebar {
+        list-style: none;
+        padding: 0 !important;
+        margin: 0;
+        min-width: 40px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        li {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px 0;
+
+            a {
+                font-size: 10px;
+                color: #f7f4ed;
+                text-decoration: none;
+            }
+   
+        }
+    }
+}

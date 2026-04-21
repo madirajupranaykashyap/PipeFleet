@@ -1,0 +1,44 @@
+<section class="hero glass">
+    <div>
+        <p class="kicker">PipeFleet Control Panel</p>
+        <h1>PipeFleet Dashboard</h1>
+        <p class="subtitle"> Run, inspect, and control the workloads without Docker depencencies</p>
+    </div>
+    <button class="action" (click)="refresh()" [disabled]="loading">Refresh</button>
+</section>
+<section class="metrics">
+    <article class="metric glass">
+        <h3>Total</h3>
+        <p>{{ containers.length}}</p>
+    </article>
+    <article class="metric glass" *ngFor="let item of statusCounts | keyvalue">
+        <h3>{{ item.key }}</h3>
+        <p>{{ item.value }}</p>
+    </article>
+</section>
+<section class="panel glass">
+    <h2>Containers</h2>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>PID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let ctr of containers">
+                <td>{{ ctr.name }}</td>
+                <td>{{ ctr.status }}</td>
+                <td>{{ ctr.pid }}</td>
+                <td class="row-actions">
+                    <button (click)="stop(ctr.id)">Stop</button>
+                    <button (click)="restart(ctr.id)">Remove</button>
+                    <button (click)="remove(ctr.id)">Restart</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

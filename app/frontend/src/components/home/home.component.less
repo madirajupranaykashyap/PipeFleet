@@ -1,0 +1,67 @@
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+
+    .kicker {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: .12rem;
+        font-size: .72rem;
+        color: #f1c884;
+    }
+    h1 {
+        margin: .5rem 0;
+        font-size: clamp(1.8rem, 3vw, 3rem);
+    }
+    p.subtitle {
+        margin: 0;
+        color: #ece6d5;
+    }
+    .action {
+        background-color: #d08354;
+        border: none;
+        color: white;
+        font-weight: 700;
+        border-radius: 4px;
+        padding: 10px 14px;
+    }
+}
+.metrics {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+
+    .metric {
+        h3 {
+            margin: 0;
+            font-size: .95rem;
+            color: #f4cf90;
+        }
+
+        p {
+            margin: .2rem 0 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    }
+}
+.panel {
+    margin-top: 1rem;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: .8rem;
+
+        th, td {
+            text-align: left;
+            padding: .6rem;
+            border-bottom: 1px solid rgba(236, 214, 180, .2);
+            font-size: .9rem;
+        }
+    }
+}

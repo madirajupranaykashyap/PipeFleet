@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+    --bg-deep: #10151f;
+    --bg-mid: #283347;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Outfit, sans-serif;
+    background: radial-gradient(circle at 15% 15%, rgba(240, 195, 114, .3), transparent 40%),
+                radial-gradient(circle at 80% 0%, rgba(131, 159, 222, .2), transparent 35%),
+                linear-gradient(170deg, var(--bg-deep), var(--bg-mid));
+
+    animation: fadeIn .5s ease;
+}
+
+.glass {
+    background: linear-gradient(130deg, #282e38a8, #563d2a59);
+    border: 1px solid rgba(249, 221, 181, .28);
+    border-radius: 1rem;
+    box-shadow: 0 16px 45px #00000052;
+    padding: 1rem;
+}
+
+* {
+    box-sizing: border-box;
+}
